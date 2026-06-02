@@ -1,0 +1,21 @@
+<h1>Daily Sales Report</h1>
+
+<h2>Total Revenue: {{ total_revenue }}</h2>
+
+<table border="1">
+    <tr>
+        <th>Drink</th>
+        <th>Quantity</th>
+        <th>Total Price</th>
+        <th>Date</th>
+    </tr>
+
+    {% for sale in sales %}
+    <tr>
+        <td>{{ sale.drink.name }}</td>
+        <td>{{ sale.quantity }}</td>
+        <td>{{ sale.total_price }}</td>
+        <td>{{ sale.date }}</td>
+    </tr>
+    {% endfor %}
+</table>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drinks Management System</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- AOS Animations -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+
+/* 🌌 GLOBAL */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: white;
+}
+
+/* 💎 GLASS NAVBAR */
+.navbar-glass {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    align-items: center;
+}
+
+.navbar-glass a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+/* 🌄 HERO */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1470337458703-46ad1756a187') center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 60px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    font-weight: bold;
+}
+
+.hero p {
+    color: #cbd5e1;
+}
+
+/* 🔘 BUTTONS */
+.btn-glass {
+    border-radius: 30px;
+    padding: 12px 25px;
+    margin: 10px;
+}
+
+/* 📊 FEATURES */
+.feature-box {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 💎 NAVBAR -->
+<div class="navbar-glass">
+    <div><b>🍹 Drinks System</b></div>
+
+    <div>
+        <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+    </div>
+</div>
+
+<!-- 🌄 HERO SECTION -->
+<div class="hero">
+
+    <div data-aos="fade-up">
+
+        <h1>Drinks Inventory & Sales System</h1>
+
+        <p>Smart stock control • Sales tracking • Supervisor reporting</p>
+
+        <a href="/employee/dashboard/" class="btn btn-success btn-glass">👷 Employee</a>
+        <a href="/reports/dashboard/" class="btn btn-warning btn-glass">👨‍💼 Supervisor</a>
+        <a href="/admin/" class="btn btn-danger btn-glass">⚙ Admin</a>
+
+    </div>
+
+</div>
+
+<!-- 📊 FEATURES -->
+<section id="features" class="container py-5">
+
+    <div class="row text-center g-4">
+
+        <div class="col-md-4" data-aos="fade-up">
+            <div class="feature-box">
+                <h3>📦 Inventory Control</h3>
+                <p>Track drinks stock in real time</p>
+            </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+            <div class="feature-box">
+                <h3>🧾 Sales Tracking</h3>
+                <p>Record and monitor all transactions</p>
+            </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-box">
+                <h3>📊 Reports</h3>
+                <p>Supervisor analytics & insights</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 🎠 IMAGE GALLERY -->
+<section id="gallery" class="container py-5">
+
+<h2 class="text-center mb-4">📸 System Preview</h2>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner rounded">
+
+    <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1514361892635-f6c7f5a0b5b0"
+        class="d-block w-100" style="height:400px; object-fit:cover;">
+    </div>
+
+    <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87"
+        class="d-block w-100" style="height:400px; object-fit:cover;">
+    </div>
+
+    <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71"
+        class="d-block w-100" style="height:400px; object-fit:cover;">
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 🔐 LOGIN MODAL -->
+<div class="modal fade" id="loginModal">
+  <div class="modal-dialog">
+    <div class="modal-content text-dark">
+
+      <div class="modal-header">
+        <h5>Login</h5>
+      </div>
+
+      <div class="modal-body">
+
+        <form>
+            <input class="form-control mb-2" placeholder="Username">
+            <input class="form-control mb-2" type="password" placeholder="Password">
+
+            <button class="btn btn-primary w-100">Login</button>
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init();
+</script>
+
+</body>
+</html>

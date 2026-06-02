@@ -1,0 +1,7 @@
+<h1>📊 My Sales History</h1>
+
+<ul>
+    {% for sale in sales %}
+        <li>{{ sale.drink.name }} - {{ sale.quantity }} - {{ sale.total_price }}</li>
+    {% endfor %}
+</ul>

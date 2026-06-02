@@ -1,0 +1,26 @@
+<h1>📉 Add Stock Usage</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Drink:</label>
+    <select name="drink">
+        {% for drink in drinks %}
+            <option value="{{ drink.id }}">{{ drink.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity">
+
+    <br><br>
+
+    <label>Reason:</label>
+    <input type="text" name="reason">
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>

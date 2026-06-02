@@ -1,0 +1,21 @@
+<h1>➕ Add Sale</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Drink:</label>
+    <select name="drink">
+        {% for drink in drinks %}
+            <option value="{{ drink.id }}">{{ drink.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity">
+
+    <br><br>
+
+    <button type="submit">Save Sale</button>
+</form>

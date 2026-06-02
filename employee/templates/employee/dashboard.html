@@ -1,0 +1,21 @@
+<h1>👷 Employee Dashboard</h1>
+
+<a href="/employee/sales/">➕ Add Sale</a> |
+<a href="/employee/usage/">📉 Add Usage</a> |
+<a href="/employee/history/">📊 My History</a>
+
+<h2>🍹 Available Drinks</h2>
+
+<ul>
+    {% for drink in drinks %}
+        <li>{{ drink.name }} - Stock: {{ drink.stock_quantity }}</li>
+    {% endfor %}
+</ul>
+
+<h2>🧾 Recent Sales</h2>
+
+<ul>
+    {% for sale in recent_sales %}
+        <li>{{ sale.drink.name }} - {{ sale.quantity }}</li>
+    {% endfor %}
+</ul>

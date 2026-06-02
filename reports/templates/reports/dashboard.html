@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Supervisor Dashboard</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+/* 🌌 Background */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(90deg, #413527, #47460a);
+    color: white;
+}
+
+/* 🧊 Header */
+.header {
+    padding: 25px;
+    text-align: center;
+    background: linear-gradient(90deg, #37254d, #0a3603);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+/* 📊 Cards */
+.card-glass {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.card-glass:hover {
+    transform: translateY(-5px);
+}
+
+.card-value {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* 📦 Table */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+th {
+    background: rgba(255,255,255,0.08);
+}
+
+/* ⚠ warning */
+.warning {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+/* 📱 responsive */
+@media (max-width: 768px) {
+    .card-value {
+        font-size: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>📊 Supervisor Dashboard</h1>
+    <p>Real-time business insights & control panel</p>
+</div>
+
+<div class="container py-4">
+
+    <!-- CARDS -->
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card-glass">
+                <h5>💰 Revenue</h5>
+                <div class="card-value">{{ total_revenue }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-glass">
+                <h5>🧾 Sales</h5>
+                <div class="card-value">{{ total_sales }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-glass">
+                <h5>🍹 Drinks</h5>
+                <div class="card-value">{{ total_drinks }}</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LOW STOCK -->
+    <div class="mt-5">
+        <h3>⚠ Low Stock Alerts</h3>
+
+        <div class="card-glass">
+
+            {% for drink in low_stock %}
+                <p class="warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    {{ drink.name }} - {{ drink.stock_quantity }} left
+                </p>
+            {% empty %}
+                <p>All stock levels are stable 😎</p>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- RECENT SALES -->
+    <div class="mt-5">
+        <h3>📦 Recent Sales</h3>
+
+        <table>
+            <tr>
+                <th>Drink</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Date</th>
+            </tr>
+
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale.drink.name }}</td>
+                <td>{{ sale.quantity }}</td>
+                <td>{{ sale.total_price }}</td>
+                <td>{{ sale.date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
